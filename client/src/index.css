@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables for compatibility */
+@layer base {
+  :root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+  }
+
+  * {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+
+  body {
+    @apply font-sans antialiased bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    line-height: 1.6;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  }
+
+  a {
+    @apply no-underline text-inherit transition-colors duration-200;
+  }
+
+  a:hover {
+    @apply opacity-80;
+  }
+
+  button {
+    @apply cursor-pointer border-0;
+    font-family: inherit;
+  }
+
+  input, textarea, select {
+    font-family: inherit;
+  }
+}
+
+/* Dark Mode Base */
+@layer base {
+  .dark {
+    color-scheme: dark;
+  }
+  
+  .dark-mode {
+    @apply dark;
+  }
+}
+
+/* Custom Components */
+@layer components {
+  /* Button Base - Fully Responsive */
+  .btn {
+    @apply px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-medium transition-all duration-300 
+           inline-flex items-center justify-center gap-2 text-sm sm:text-base
+           focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 
+           disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark 
+           focus:ring-primary shadow-md hover:shadow-lg
+           transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 hover:bg-gray-300
+           dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600
+           focus:ring-gray-500;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600 
+           focus:ring-red-500 shadow-md hover:shadow-lg;
+  }
+
+  .btn-success {
+    @apply bg-green-500 text-white hover:bg-green-600 
+           focus:ring-green-500 shadow-md hover:shadow-lg;
+  }
+
+  .btn-large {
+    @apply px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg;
+  }
+
+  /* Form Inputs - Responsive */
+  .form-input {
+    @apply w-full px-3 py-2 sm:px-4 sm:py-3 rounded-lg border-2 border-gray-300
+           focus:border-primary focus:ring-2 focus:ring-primary/20
+           dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100
+           transition-all duration-200 text-sm sm:text-base;
+  }
+
+  .form-label {
+    @apply block mb-2 font-medium text-gray-700 dark:text-gray-300 text-sm sm:text-base;
+  }
+
+  .form-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/20;
+  }
+
+  .form-group {
+    @apply mb-4 sm:mb-5;
+  }
+
+  .error-message {
+    @apply text-red-500 text-sm mt-1;
+  }
+
+  /* Card - Responsive */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm
+           overflow-hidden transition-all duration-300
+           hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Container - Responsive */
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section - Responsive */
+  .section {
+    @apply py-12 sm:py-16 md:py-24;
+  }
+
+  /* Page Title - Responsive */
+  .page-title {
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4;
+  }
+
+  .section-title {
+    @apply text-2xl sm:text-3xl md:text-4xl font-bold text-center 
+           text-gray-900 dark:text-gray-100 mb-8 sm:mb-12;
+  }
+
+  /* Alert Messages */
+  .alert {
+    @apply p-4 rounded-lg mb-5;
+  }
+
+  .alert-success {
+    @apply bg-green-50 text-green-800 border border-green-200 
+           dark:bg-green-900/20 dark:text-green-300 dark:border-green-800;
+  }
+
+  .alert-error {
+    @apply bg-red-50 text-red-800 border border-red-200 
+           dark:bg-red-900/20 dark:text-red-300 dark:border-red-800;
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scrollbar Styling - Responsive */
+::-webkit-scrollbar {
+  @apply w-1.5 h-1.5 sm:w-2 sm:h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+/* Selection */
+::selection {
+  @apply bg-primary text-white;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
