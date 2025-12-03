@@ -480,6 +480,6 @@ For support, email support@producthub.com or open an issue in the repository.
 
 ⭐ Star this repo if you find it helpful!
 
-**© 2024 Natan Blochin. All rights reserved.**
+**© 2025 Natan Blochin. All rights reserved.**
 
 </div>
